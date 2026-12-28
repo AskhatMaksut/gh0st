@@ -222,13 +222,13 @@ function full(set,id){
 ${c?`<div data-t="1"><div class="wide">${editor('fc-'+p.id,S.code[k+'-ex']||c.code,'Запустить')}<small><span id="pyst" role="status"></span></small><div id="fr-${p.id}"><p class="flab">Что получается:</p><pre class="out fres"><div class="tx">${esc(T.out[p.id])}</div></pre></div></div><div class="text"><h2>Разбираем результат</h2>${p.b||''}</div></div>`:''}
 <div data-t="${q}"><div class="text"><h2>Типичные ошибки</h2><ul>${p.err.map(x=>`<li>${x}</li>`).join('')}</ul></div>
 ${c&&c.task?`<div class="wide ftask"><h3>Задание</h3><p>${c.task.q}</p>${editor('fk-'+p.id,S.code[k+'-task']||c.task.start,'Проверить')}<details><summary>Показать решение</summary><pre>${esc(c.task.sol)}</pre></details></div>`:''}
-<div class="wide fq"><h3>Проверьте себя</h3><div>${p.quiz.map((z,j)=>`<fieldset data-j="${j}"><legend>${z[0]}</legend>${z[1].map((a,v)=>`<label class="check"><input type="radio" name="fq-${p.id}-${j}" value="${v}"${S.quiz[k+j]===v?' checked':''}><span>${a}</span></label>`).join('')}<p class="why" aria-live="polite"></p></fieldset>`).join('')}</div>
+<div class="wide fq"><h3>Проверьте себя</h3><div>${p.quiz.map((z,j)=>`<fieldset data-j="${j}"><legend>${z[0]}</legend>${[0,1,2].map(v=>(v+i+j*2)%3).map(v=>`<label class="check"><input type="radio" name="fq-${p.id}-${j}" value="${v}"${S.quiz[k+j]===v?' checked':''}><span>${z[1][v]}</span></label>`).join('')}<p class="why" aria-live="polite"></p></fieldset>`).join('')}</div>
 <p class="fend"><b id="fs-${p.id}"></b> Подробнее в курсе: ${p.les.map(x=>`<a href="#lesson-${x}">${LESSONS.find(l=>l.id===x).t}</a>`).join(', ')}</p></div></div>
 <div class="wide" id="fnav"><div class="nav2 tb1"></div><div class="nav2 tb2"><a class="btn" href="#${set}">К содержанию</a><a class="btn main" href="#${set}-${nxt?nxt.id:'end'}">Дальше: ${nxt?nxt.t:fEnd(set)}</a></div></div></section>`;
  tabs($('ftabs'),$('fnav'),c?['Теория','Код','Проверка']:['Теория','Проверка'],()=>box.querySelectorAll('[data-t]'));
  if(c){wire('fc-'+p.id,k+'-ex',c.code,'','Запустить');$(`fc-${p.id}-run`).addEventListener('click',()=>$('fr-'+p.id).hidden=true);
   if(c.task)wire('fk-'+p.id,k+'-task',c.task.start,c.task.check,'Проверить',x=>{if(x==='ok'){S.task[k]=1;save();fullBar()}})}
- const qb=box.querySelector('.fq'),mark=()=>qb.querySelectorAll('fieldset').forEach((f,j)=>{const v=S.quiz[k+j],z=p.quiz[j];f.querySelectorAll('label').forEach((x,m)=>x.className='check'+(m===v?(m===z[2]?' right':' wrong'):''));f.querySelector('.why').textContent=v==null?'':v===z[2]?'Верно. '+z[3]:'Неверно. Подумайте ещё и выберите другой вариант.'});mark();
+ const qb=box.querySelector('.fq'),mark=()=>qb.querySelectorAll('fieldset').forEach((f,j)=>{const v=S.quiz[k+j],z=p.quiz[j];f.querySelectorAll('label').forEach(x=>{const m=+x.firstChild.value;x.className='check'+(m===v?(m===z[2]?' right':' wrong'):'')});f.querySelector('.why').textContent=v==null?'':v===z[2]?'Верно. '+z[3]:'Неверно. Подумайте ещё и выберите другой вариант.'});mark();
  qb.onchange=e=>{const j=+e.target.closest('fieldset').dataset.j,v=+e.target.value;S.quiz[k+j]=v;save();mark();fullBar();sound(v===p.quiz[j][2]?'ok':'no')};
  fullBar();prepare();
 }
