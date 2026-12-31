@@ -46,7 +46,10 @@ const MODULES=[],LEVELS=[['Новичок','Вы защитите свои па�
 ['Metasploit базово',['metasploit-basics'],4],
 ['Linux privesc подробно',['linux-privesc-complete'],4],
 ['Атаки на AD базово',['ad-attacks-basics'],5],
-['Wireshark подробно',['wireshark-basics'],2]];
+['Wireshark подробно',['wireshark-basics'],2],
+['sqlmap базово',['sqlmap-basics'],4],
+['Windows privesc базово',['windows-privesc-basics'],4],
+['Пост-эксплуатация базово',['post-exploit-basics'],4]];
 const by=Object.fromEntries(LESSONS.map(l=>[l.id,l]));LESSONS.length=0;
 C.forEach(([name,ids,level,full],m)=>{MODULES.push({name,level,full});ids.forEach(id=>{by[id].m=m;LESSONS.push(by[id])})});
 document.getElementById('cnt').textContent=LESSONS.length;
