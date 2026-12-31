@@ -33,7 +33,9 @@ const MODULES=[],LEVELS=[['Новичок','Вы защитите свои па�
 ['Укрепление Linux',['linux-hardening-deep'],2],
 ['Веб-уязвимости подробно',['web-vulns-deep'],4],
 ['Реагирование на инциденты',['incident-response-deep'],5],
-['Пентест: полный цикл',['pentest-complete'],4]];
+['Пентест: полный цикл',['pentest-complete'],4],
+['Криптография подробно',['crypto-complete'],3],
+['Аутентификация и права подробно',['auth-complete'],3]];
 const by=Object.fromEntries(LESSONS.map(l=>[l.id,l]));LESSONS.length=0;
 C.forEach(([name,ids,level,full],m)=>{MODULES.push({name,level,full});ids.forEach(id=>{by[id].m=m;LESSONS.push(by[id])})});
 document.getElementById('cnt').textContent=LESSONS.length;
