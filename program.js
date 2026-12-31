@@ -28,7 +28,11 @@ const MODULES=[],LEVELS=[['Новичок','Вы защитите свои па�
 ['Безопасность ИИ',['ai-sec-deep'],5],
 ['Продвинутый Windows',['windows-adv'],5],
 ['Безопасность почты',['email-sec'],4],
-['Zero Trust',['zero-trust'],5]];
+['Zero Trust',['zero-trust'],5],
+['Сети подробно',['network-deep'],2],
+['Укрепление Linux',['linux-hardening-deep'],2],
+['Веб-уязвимости подробно',['web-vulns-deep'],4],
+['Реагирование на инциденты',['incident-response-deep'],5]];
 const by=Object.fromEntries(LESSONS.map(l=>[l.id,l]));LESSONS.length=0;
 C.forEach(([name,ids,level,full],m)=>{MODULES.push({name,level,full});ids.forEach(id=>{by[id].m=m;LESSONS.push(by[id])})});
 document.getElementById('cnt').textContent=LESSONS.length;
