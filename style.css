@@ -151,17 +151,16 @@ nav.ftoc{display:block;padding:0 0 12px;border:0;background:none;overflow:visibl
 }
 #rain{z-index:-1}
 
-
-/* Полупрозрачные блоки, чтобы был виден видеофон */
-nav{background:#01040299!important;backdrop-filter:blur(8px)}
-.win{background:#02070388!important;backdrop-filter:blur(6px)}
-.win>header{background:#0a241499!important}
-.lev,.bxt,.letter,.tile,.ftask,.stip{background:#08160d77!important;backdrop-filter:blur(6px)}
-.blue,.peach{background:#0a241488!important}
-#home .band:not(.blue){background:#040a0677!important}
-.hero .t p{background:#040a0688!important;box-shadow:0 0 0 8px #040a0688}
-.allf a,.tabs button{background:#04150a88!important}
-button,select,.btn:not(.main){background:#04150aaa!important}
-input[type=text],input[type=search]{background:#01040299!important}
-.hp{background:#12332088}
-main section,main .band,article,.card{background-color:transparent}
+/* Максимально прозрачные блоки */
+nav{background:#01040244!important;backdrop-filter:blur(10px)}
+.win{background:#02070333!important;backdrop-filter:blur(8px)}
+.win>header{background:#0a241455!important}
+.lev,.bxt,.letter,.tile,.ftask,.stip,.band,.section{background:#08160d33!important;backdrop-filter:blur(8px)}
+.blue,.peach{background:#0a241444!important}
+#home .band:not(.blue){background:#040a0633!important}
+.hero .t p{background:#040a0644!important;box-shadow:0 0 0 6px #040a0644}
+.allf a,.tabs button{background:#04150a44!important}
+button,select,.btn:not(.main){background:#04150a66!important}
+input[type=text],input[type=search],textarea{background:#01040255!important}
+.hp{background:#12332055}
+main,main>*{background-color:transparent!important}
