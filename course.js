@@ -245,7 +245,7 @@ let rN=15;
 const more=(id,left,f)=>{const b=$(id);b.hidden=left<=0;b.textContent=`Показать ещё (осталось ${left})`;b.onclick=f};
 const find=()=>{const q=$('rs').value.trim().toLowerCase(),W=q.split(/\s+/).map(w=>/^[а-яё]{5,}$/.test(w)?w.slice(0,Math.max(4,w.length-3)):w),N=rN;let n=0,o='';
  // Сначала ищем в самих записях, а если пусто — ещё и в названиях уроков
- for(const ttl of[0,1])if(!n)for(const l of LESSONS){let h='';for(const[g,a]of REF[l.id])for(const r of a)if(r[0]!=='!'&&W.every(w=>(r[0]+' '+r[1]+' '+g+(ttl?' '+l.t:'')).toLowerCase().includes(w))&&n++<N)h+=item(r);if(h)o+=`<h3><a href="#lesson-${l.id}">${l.t}</a></h3>`+h}
+ for(const ttl of[0,1])if(!n)for(const l of LESSONS){if(!REF[l.id])continue;let h='';for(const[g,a]of REF[l.id])for(const r of a)if(r[0]!=='!'&&W.every(w=>(r[0]+' '+r[1]+' '+g+(ttl?' '+l.t:'')).toLowerCase().includes(w))&&n++<N)h+=item(r);if(h)o+=`<h3><a href="#lesson-${l.id}">${l.t}</a></h3>`+h}
  $('rl').innerHTML=(q?`<p>Найдено: ${n}${n>N?`, показаны первые ${N}`:''}</p>`:`<p>Всего записей: ${n}. Показаны первые ${N}, остальные найдёт поиск.</p>`)+(o||'<p>Ничего не нашлось. Попробуйте одно короткое слово.</p>');more('rmore',n-N,()=>{rN+=30;find()})};
 $('rs').oninput=()=>{rN=15;find()};find();
 function route(){
