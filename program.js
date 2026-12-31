@@ -13,7 +13,22 @@ const MODULES=[],LEVELS=[['Новичок','Вы защитите свои па�
 ['Анализ защиты',['secure-code','secrets','devsecops','threats','vulns','pentest','bounty'],4,'kdev'],
 ['Обнаружение и расследование',['py-tools','siem','malware','backup','hunting','yara','intel','incident','forensics'],5,'ksoc'],
 ['Данные, риски и управление',['privacy','risk'],5,'kpro'],
-['Современные направления',['cloud','iot','aisec','career'],5]];
+['Современные направления',['cloud','iot','aisec','career'],5],
+['Бинарный анализ и реверс',['bin-intro'],4],
+['Мобильная безопасность',['android-sec'],4],
+['Облачная идентификация',['cloud-identity'],5],
+['Контейнеры',['docker-sec'],5],
+['Блокчейн и кошельки',['blockchain-sec'],5],
+['Продвинутая разведка',['recon-adv'],5],
+['Правила обнаружения',['sigma-rules'],5],
+['Прошивки и IoT',['firmware-sec'],5],
+['Цепочка поставок',['supply-chain'],5],
+['Соответствие требованиям',['compliance-basics'],5],
+['Продвинутый malware',['malware-adv'],5],
+['Безопасность ИИ',['ai-sec-deep'],5],
+['Продвинутый Windows',['windows-adv'],5],
+['Безопасность почты',['email-sec'],4],
+['Zero Trust',['zero-trust'],5]];
 const by=Object.fromEntries(LESSONS.map(l=>[l.id,l]));LESSONS.length=0;
 C.forEach(([name,ids,level,full],m)=>{MODULES.push({name,level,full});ids.forEach(id=>{by[id].m=m;LESSONS.push(by[id])})});
 document.getElementById('cnt').textContent=LESSONS.length;
