@@ -153,14 +153,15 @@ nav.ftoc{display:block;padding:0 0 12px;border:0;background:none;overflow:visibl
 
 
 /* Полупрозрачные блоки, чтобы был виден видеофон */
-nav{background:#010402cc!important;backdrop-filter:blur(6px)}
-.win{background:#020703cc!important;backdrop-filter:blur(4px)}
-.win>header{background:#0a2414cc!important}
-.lev,.bxt,.letter,.tile,.ftask,.stip{background:#08160dcc!important;backdrop-filter:blur(4px)}
-.blue,.peach{background:#0a2414aa!important}
-#home .band:not(.blue){background:#040a06aa!important}
-.hero .t p{background:#040a06aa!important;box-shadow:0 0 0 8px #040a06aa}
-.allf a,.tabs button{background:#04150aaa!important}
-button,select,.btn:not(.main){background:#04150acc!important}
-input[type=text],input[type=search]{background:#010402cc!important}
-.hp{background:#123320aa}
+nav{background:#01040299!important;backdrop-filter:blur(8px)}
+.win{background:#02070388!important;backdrop-filter:blur(6px)}
+.win>header{background:#0a241499!important}
+.lev,.bxt,.letter,.tile,.ftask,.stip{background:#08160d77!important;backdrop-filter:blur(6px)}
+.blue,.peach{background:#0a241488!important}
+#home .band:not(.blue){background:#040a0677!important}
+.hero .t p{background:#040a0688!important;box-shadow:0 0 0 8px #040a0688}
+.allf a,.tabs button{background:#04150a88!important}
+button,select,.btn:not(.main){background:#04150aaa!important}
+input[type=text],input[type=search]{background:#01040299!important}
+.hp{background:#12332088}
+main section,main .band,article,.card{background-color:transparent}
