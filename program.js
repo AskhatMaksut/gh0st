@@ -49,7 +49,11 @@ const MODULES=[],LEVELS=[['Новичок','Вы защитите свои па�
 ['Wireshark подробно',['wireshark-basics'],2],
 ['sqlmap базово',['sqlmap-basics'],4],
 ['Windows privesc базово',['windows-privesc-basics'],4],
-['Пост-эксплуатация базово',['post-exploit-basics'],4]];
+['Пост-эксплуатация базово',['post-exploit-basics'],4],
+['Социальная инженерия мастер',['social-engineering-master'],3],
+['Облачная безопасность мастер',['cloud-security-master'],5],
+['Контейнеры и Kubernetes мастер',['container-k8s-master'],5],
+['Современные веб и API мастер',['modern-web-api-master'],4]];
 const by=Object.fromEntries(LESSONS.map(l=>[l.id,l]));LESSONS.length=0;
 C.forEach(([name,ids,level,full],m)=>{MODULES.push({name,level,full});ids.forEach(id=>{by[id].m=m;LESSONS.push(by[id])})});
 document.getElementById('cnt').textContent=LESSONS.length;
